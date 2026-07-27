@@ -33,7 +33,7 @@ function GiftBox({ name, iconName, desc, index }: GiftItemProps) {
   };
 
   return (
-    <div 
+    <div
       className="relative w-full min-h-[220px] cursor-pointer"
       onClick={handleOpen}
     >
@@ -49,7 +49,7 @@ function GiftBox({ name, iconName, desc, index }: GiftItemProps) {
         {!isOpened ? (
           <div className="flex flex-col items-center justify-center text-center">
             {/* Box graphic wrapper */}
-            <motion.div 
+            <motion.div
               className="p-4 rounded-2xl bg-brand-peach/10 border border-brand-peach/25 text-brand-gold mb-4 relative"
               animate={{ rotate: [-2, 2, -2] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: index * 0.15 }}
@@ -59,15 +59,15 @@ function GiftBox({ name, iconName, desc, index }: GiftItemProps) {
               <div className="absolute top-1/2 left-0 w-full h-[1px] bg-brand-gold/20" />
               <div className="absolute left-1/2 top-0 w-[1px] h-full bg-brand-gold/20" />
             </motion.div>
-            
+
             <h3 className="font-serif text-lg text-foreground tracking-wide">{name}</h3>
-            
+
             <span className="text-[8px] tracking-[0.2em] text-foreground/40 font-sans uppercase mt-6">
-              Ketuk untuk membuka
+              Tap untuk membuka
             </span>
           </div>
         ) : (
-          <motion.div 
+          <motion.div
             className="flex flex-col items-center text-center h-full w-full justify-between"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -80,8 +80,8 @@ function GiftBox({ name, iconName, desc, index }: GiftItemProps) {
             </div>
 
             <h3 className="font-serif text-lg text-brand-gold tracking-wide mb-2">{name}</h3>
-            
-            <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-medium">
+
+            <p className="text-sm sm:text-base text-foreground/85 leading-relaxed font-serif italic text-center px-1">
               {desc}
             </p>
 
@@ -108,12 +108,12 @@ export default function SymbolicGifts() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-16 max-w-xl z-10"
+        className="text-center mb-16 max-w-xl z-10 mx-auto flex flex-col items-center"
       >
-        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Sepuluh</span>
-        <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Jika Aku Bisa Memberimu Apa Saja</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed max-w-md mx-auto">
-          Tuti, ini adalah kado abstrak yang nggak bisa dibeli dengan uang. Doa tulusku agar hal-hal berharga ini selalu mengiringi setiap langkah hidupmu.
+        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Sembilan</span>
+        <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">semoga hal-hal baik ini selalu ada di setiap langkah yang kamu ambil.</h2>
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
+          nggak banyak yang aku minta. cuma semoga hal-hal baik ini selalu ada di setiap langkah yang kamu ambil.
         </p>
       </motion.div>
 
@@ -127,11 +127,11 @@ export default function SymbolicGifts() {
             viewport={{ once: true, margin: '-50px' }}
             transition={{ delay: idx * 0.08, duration: 0.6 }}
           >
-            <GiftBox 
-              name={gift.name} 
-              iconName={gift.icon} 
-              desc={gift.desc} 
-              index={idx} 
+            <GiftBox
+              name={gift.name}
+              iconName={gift.icon}
+              desc={gift.desc}
+              index={idx}
             />
           </motion.div>
         ))}

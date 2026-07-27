@@ -160,3 +160,16 @@ html.lenis {
   width: 100%;
   height: 100%;
 }
+
+@keyframes float-slow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(5%, 10%) scale(1.05);
+  }
+  100% {
+    transform: translate(-3%, -5%) scale(0.98);
+  }
+}
+

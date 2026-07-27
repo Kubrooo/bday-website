@@ -27,7 +27,7 @@ export interface BirthdayConfig {
   reasons: string[];
   wishes: string[];
   timeCapsule: {
-    targetDate: string; // YYYY-MM-DD format
+    targetDate: string;
     message: string;
   };
   stars: string[];
@@ -40,159 +40,181 @@ export interface BirthdayConfig {
 
 export const birthdayConfig: BirthdayConfig = {
   name: "Tuti Rahmawati",
-  nickname: "Tuti",
-  subTitle: "Halaman ini dibuat khusus untukmu.",
-  introText: "Hari ini hari spesialmu. Aku membuat sesuatu yang sederhana, semoga bisa menemanimu sebentar hari ini.",
+  nickname: "Rahma",
+
+  subTitle: "halaman ini cuma dibuat buat kamu.",
+
+  introText:
+    "semoga hari ini kamu lebih banyak senyum.\nsisanya... biar halaman ini yang cerita.",
+
   openingLetter: {
     paragraphs: [
-      "Hai Tuti,",
-      "Selamat ulang tahun ya. Hari ini adalah harimu, dan aku cuma pengen ngasih sesuatu yang sedikit berbeda dari sekadar ucapan selamat biasa. Semoga ini nggak terasa terlalu berlebihan buatmu.",
-      "Tahun ini mungkin berjalan dengan banyak cerita buatmu. Ada hari-hari yang menyenangkan, tapi aku yakin ada juga hari-hari yang melelahkan yang harus kamu lewati sendirian.",
-      "Lewat tulisan-tulisan di halaman ini, aku cuma pengen mengingatkanmu tentang hal-hal baik yang ada di dalam dirimu. Hal-hal yang mungkin sering kamu lupakan saat kamu sedang sibuk atau merasa lelah.",
-      "Scroll pelan-pelan ya. Anggap ini kado kecil dari aku yang bisa kamu buka kapan saja kamu butuh diingatkan bahwa kamu berharga."
+      "haiii, rahma. 🤍",
+
+      "selamat ulang tahun yaa. akhirnya hari ini datang juga. aku udah nyiapin sesuatu buat kamu. semoga kamu suka",
+      "nggak panjang kok. cuma beberapa hal yang pengen aku sampaikan. pelan-pelan aja bacanya ya. 🤍",
+
+      "kalau akhir-akhir ini kamu lagi capek, lagi banyak pikiran, atau lagi ngerasa semuanya berat... semoga hari ini bisa jadi jeda sebentar buat kamu buat tarik napas dan senyum lagi.",
+
+      "pelan-pelan aja bacanya ya. nggak usah buru-buru. anggap aja aku lagi nemenin kamu ngobrol sebentar di hari ulang tahunmu."
     ]
   },
+
   admirations: [
     {
-      title: "Caramu Tersenyum",
-      desc: "Senyum yang tulus dan selalu berhasil bikin hari yang berantakan terasa jauh lebih tenang saat melihatnya."
-    },
-    {
-      title: "Kesabaranmu",
-      desc: "Bagaimana kamu mendengarkan orang lain dengan penuh perhatian, mencoba memahami tanpa buru-buru menghakimi."
-    },
-    {
-      title: "Ketulusanmu",
-      desc: "Kamu selalu peduli tanpa menuntut balasan. Itu terlihat dari bagaimana kamu memperlakukan orang-orang di sekitarmu."
-    },
-    {
-      title: "Kerja Kerasmu",
-      desc: "Melihatmu berjuang demi hal-hal yang kamu impikan. Kamu jarang mengeluh, tapi selalu menyelesaikannya dengan baik."
-    },
-    {
-      title: "Suara Tawamu",
-      desc: "Tawa yang renyah dan jujur. Suara yang selalu menyenangkan untuk didengar setelah hari panjang yang melelahkan."
+      title: "Senyummu",
+      desc: "entah kenapa, senyummu tuh gampang banget nular. bikin suasana jadi lebih ringan."
     },
     {
       title: "Caramu Peduli",
-      desc: "Hal-hal kecil seperti menanyakan kabar dengan tulus, remembering cerita-cerita kecil, dan selalu ada saat dibutuhkan."
+      desc: "hal-hal kecil yang mungkin menurutmu biasa aja, ternyata cukup berarti buat orang lain."
+    },
+    {
+      title: "Kesabaranmu",
+      desc: "nggak semua orang bisa setenang kamu waktu menghadapi sesuatu."
+    },
+    {
+      title: "Ketulusanmu",
+      desc: "kamu baik tanpa harus nunjukin kalau kamu baik."
+    },
+    {
+      title: "Kerja Kerasmu",
+      desc: "aku tahu nggak semua prosesmu gampang. tapi kamu tetap jalan terus."
+    },
+    {
+      title: "Tawamu",
+      desc: "jujur aja... ketawamu enak didenger."
     }
   ],
+
   secretLetters: [
     {
-      title: "Tentang hari biasa...",
-      text: "Sebenarnya, ada hari-hari di mana aku cuma ingin kirim pesan nanya kamu lagi ngapain, tapi aku urungkan karena takut mengganggu kesibukanmu. Aku cuma ingin tahu kalau kamu baik-baik saja dan harimu berjalan lancar."
+      title: "kadang kepikiran...",
+      text: "kadang aku pengen nanya, 'hari ini gimana?' tapi ujung-ujungnya cuma ngetik terus dihapus lagi. takut ganggu aja. semoga hari ini berjalan baik buat kamu."
     },
     {
-      title: "Saat kamu merasa lelah...",
-      text: "Aku sering lihat kamu kelihatan capek tapi tetap memaksakan diri untuk tersenyum dan membantu orang lain. Di saat-saat seperti itu, aku cuma ingin bilang kalau kamu boleh istirahat, kamu boleh mengeluh, dan kamu nggak harus selalu kuat."
+      title: "buat hari-hari yang capek",
+      text: "kamu nggak harus selalu kuat kok. kalau lagi capek ya istirahat dulu. dunia nggak bakal marah cuma karena kamu berhenti sebentar."
     },
     {
-      title: "Sebuah terima kasih...",
-      text: "Terima kasih ya, sudah menjadi bagian dari hidup ini. Kehadiranmu, meskipun kadang lewat obrolan-obrolan singkat yang tidak seberapa, punya arti yang sangat besar buat aku. Semoga kehadiran website kecil ini bisa membuatmu tersenyum hari ini."
+      title: "makasih ya.",
+      text: "makasih udah jadi diri kamu sendiri. mungkin kamu nggak sadar, tapi kehadiranmu bikin hari beberapa orang jadi lebih baik. termasuk aku."
     }
   ],
+
   reasons: [
-    "Caramu menyapa orang dengan ramah.",
-    "Selalu membawa aura positif bahkan saat harimu sendiri sedang tidak mudah.",
-    "Binar matamu saat membicarakan hal-hal yang benar-benar kamu sukai.",
-    "Kamu adalah pendengar yang luar biasa menenangkan.",
-    "Selera humormu yang kadang sederhana tapi selalu berhasil mencairkan suasana.",
-    "Caramu mengingat hal-hal kecil yang pernah diceritakan orang lain.",
-    "Nggak pernah ragu buat mengulurkan tangan kalau ada yang kesulitan.",
-    "Bagaimana kamu menghargai setiap kebaikan kecil yang kamu terima.",
-    "Kamu selalu jujur dengan apa yang kamu rasakan.",
-    "Caramu meminta maaf dengan dewasa dan memaafkan dengan tulus.",
-    "Semangatmu yang tidak mudah goyah oleh kegagalan kecil.",
-    "Kamu memiliki selera musik yang hangat dan menenangkan.",
-    "Bagaimana kamu bisa membuat orang di sekitarmu merasa dihargai.",
-    "Kamu selalu berusaha melihat sisi baik dari setiap kejadian.",
-    "Kehadiranmu yang secara alami membuat suasana terasa lebih damai.",
-    "Caramu memberikan semangat tanpa terasa menggurui.",
-    "Kamu mandiri, tapi tidak pernah sungkan meminta bantuan saat memang butuh.",
-    "Cara berpakaianmu yang simpel namun selalu tampak rapi dan pas.",
-    "Kamu adalah tempat bercerita yang paling aman dan bisa dipercaya.",
-    "Karena kamu adalah kamu, dengan segala keunikan yang membuatmu istimewa."
+    "karena senyummu manis.",
+    "karena kamu selalu berusaha walaupun capek.",
+    "karena kamu lucu tanpa sadar.",
+    "karena kamu bikin orang nyaman.",
+    "karena kamu nggak jaim kalau lagi ketawa.",
+    "karena kamu perhatian sama hal-hal kecil.",
+    "karena kamu selalu punya niat baik.",
+    "karena ngobrol sama kamu nggak pernah bikin bosen.",
+    "karena kamu lebih kuat dari yang kamu kira.",
+    "karena kamu selalu mau belajar hal baru.",
+    "karena kamu tulus.",
+    "karena kamu bikin orang ngerasa didenger.",
+    "karena kamu nggak gampang nyerah.",
+    "karena kamu punya hati yang baik.",
+    "karena kamu bikin suasana jadi lebih hidup.",
+    "karena kamu layak disayang.",
+    "karena kamu selalu berusaha jadi versi terbaik dirimu.",
+    "karena kamu adalah rumah buat beberapa orang.",
+    "karena kamu itu... ya kamu.",
+    "dan itu udah lebih dari cukup."
   ],
+
   wishes: [
-    "Semoga tidurmu malam ini dan malam-malam berikutnya selalu nyenyak.",
-    "Semoga kamu dikelilingi oleh orang-orang yang tulus menyayangimu apa adanya.",
-    "Semoga kamu nggak lupa untuk makan tepat waktu, sesibuk apa pun harimu.",
-    "Semoga kamu menemukan alasan untuk tersenyum di setiap harinya, sekecil apa pun itu.",
-    "Semoga semua kekhawatiran yang ada di kepalamu perlahan-lahan memudar.",
-    "Semoga kamu selalu bangga dengan dirimu sendiri atas semua perjuangan yang sudah kamu lewati.",
-    "Semoga jalan yang kamu pilih di depan sana terasa lebih lapang dan menyenangkan."
+    "semoga tahun ini kamu lebih sering ketawa daripada overthinking.",
+    "semoga tidurmu selalu nyenyak.",
+    "semoga orang-orang baik terus datang ke hidupmu.",
+    "semoga semua yang lagi kamu usahain pelan-pelan mulai kelihatan hasilnya.",
+    "semoga kamu nggak terlalu keras sama diri sendiri.",
+    "semoga selalu ada alasan kecil buat senyum setiap hari.",
+    "semoga kesehatan selalu nemenin kamu.",
+    "semoga hari-hari yang berat cepat lewat.",
+    "semoga kamu makin bangga sama diri sendiri.",
+    "dan semoga... tahun ini jadi salah satu tahun terbaik yang pernah kamu punya."
   ],
+
   timeCapsule: {
-    targetDate: "2027-07-28", // Next birthday based on current system time (July 2026 -> July 2027)
-    message: "Hai Tuti di masa depan. Semoga saat kamu membuka surat ini setahun kemudian, kamu sudah berada di tempat yang lebih baik, lebih damai dengan dirimu sendiri, dan sudah mencapai beberapa hal yang kamu impikan hari ini. Ingatlah bahwa kamu yang hari ini sedang berusaha keras demi masa depanmu itu."
+    targetDate: "2027-07-28",
+    message:
+      "hai, rahma setahun kemudian. gimana kabarnya? semoga sekarang kamu lagi ada di titik yang dulu cuma bisa kamu bayangin. kalau ternyata belum juga, nggak apa-apa. yang penting kamu masih jalan terus. semoga pas baca ini kamu bisa senyum dan bilang, 'ternyata aku udah sejauh ini ya.'"
   },
+
   stars: [
-    "Kamu hebat.",
-    "Nggak apa-apa kalau lagi lelah.",
-    "Kamu sudah berjuang dengan sangat baik.",
-    "Terima kasih ya sudah bertahan sampai sekarang.",
-    "Aku di sini, selalu mendukungmu.",
-    "Kamu berharga, jangan pernah lupakan itu.",
-    "Semua akan membaik perlahan-lahan.",
-    "Jangan lupa senyum hari ini ya.",
-    "Kamu cukup, apa adanya dirimu.",
-    "Jaga kesehatanmu baik-baik ya.",
-    "Aku bangga banget sama kamu.",
-    "Hari ini cuacanya menyenangkan, kan?",
-    "Semoga harimu dipenuhi hal-hal baik.",
-    "Kamu nggak pernah sendirian.",
-    "Terima kasih atas senyum yang selalu kamu bagikan.",
-    "Istirahatlah sebentar kalau semuanya terasa berat.",
-    "Semesta punya banyak cara untuk membahagiakanmu.",
-    "Kehadiranmu membawa kebahagiaan buat orang lain.",
-    "Ada banyak hal menyenangkan yang sedang menantimu.",
-    "Percayalah pada langkah yang sedang kamu ambil.",
-    "Tidur yang nyenyak ya malam ini.",
-    "Lakukan saja apa yang kamu bisa hari ini.",
-    "Kamu dicintai, lebih dari yang kamu tahu.",
-    "Bernapaslah dengan lega, semua akan baik-baik saja.",
-    "Nggak apa-apa sesekali menangis untuk melepaskan penat.",
-    "Hari esok selalu membawa harapan baru.",
-    "Fokuslah pada hal-hal baik yang ada di depanmu.",
-    "Aku selalu ada di pihakmu.",
-    "Kamu adalah kado terindah bagi orang-orang terdekatmu.",
-    "Sekali lagi, selamat ulang tahun ya."
+    "kamu hebat.",
+    "hari ini jangan lupa senyum ya.",
+    "minum air putih dulu.",
+    "makasih ya udah bertahan sampai hari ini.",
+    "kamu nggak sendirian kok.",
+    "istirahat juga nggak apa-apa.",
+    "aku bangga sama kamu.",
+    "semoga besok lebih ringan.",
+    "jangan lupa makan ya.",
+    "kamu cukup.",
+    "semuanya bakal baik-baik aja.",
+    "peluk virtual. 🤍",
+    "jangan begadang terus.",
+    "tetap jadi diri kamu sendiri ya.",
+    "hari ini kamu keren.",
+    "masih banyak hal baik yang nunggu kamu.",
+    "nggak semua hal harus kamu pikirin sendiri.",
+    "tarik napas dulu.",
+    "kamu layak bahagia.",
+    "terima kasih udah jadi kamu.",
+    "semoga harimu menyenangkan.",
+    "percaya sama dirimu sendiri ya.",
+    "sedikit demi sedikit juga tetap maju.",
+    "kamu lebih kuat dari yang kamu kira.",
+    "boleh capek, tapi jangan nyerah.",
+    "aku selalu doain yang baik-baik buat kamu.",
+    "semoga semua mimpimu nemu jalannya.",
+    "hari ini spesial, sama kayak kamu.",
+    "senyum lagi dong. 😊",
+    "sekali lagi... selamat ulang tahun."
   ],
+
   symbolicGifts: [
     {
       name: "Kesehatan",
       icon: "Heart",
-      desc: "Agar langkahmu selalu ringan dan tubuhmu selalu kuat menjalani hari-hari yang panjang."
+      desc: "biar badanmu tetap kuat dan kamu bisa menikmati banyak hal seru di depan nanti."
     },
     {
-      name: "Kedamaian",
+      name: "Ketenangan",
       icon: "Shield",
-      desc: "Ketenangan hati di tengah segala kebisingan dunia, agar kepalamu tidak terlalu penuh dengan kekhawatiran."
+      desc: "buat hari-hari ketika isi kepala lagi rame dan kamu cuma butuh sedikit jeda."
     },
     {
       name: "Kebahagiaan",
       icon: "Smile",
-      desc: "Tawa-tawa kecil yang tulus, baik saat kamu sedang sendirian menikmati harimu maupun saat bersama orang tersayang."
+      desc: "semoga ada lebih banyak tawa kecil yang datang tanpa perlu dicari."
     },
     {
       name: "Keberanian",
       icon: "Compass",
-      desc: "Untuk terus melangkah ke depan tanpa takut akan ketidakpastian, karena kamu tahu kamu selalu bisa melewatinya."
+      desc: "buat melangkah ke tempat-tempat baru tanpa terlalu takut sama apa yang belum terjadi."
     },
     {
       name: "Kasih Sayang",
       icon: "Sparkles",
-      desc: "Kehangatan tulus yang selalu mendekapmu erat di hari-hari yang mungkin terasa dingin atau sepi."
+      desc: "semoga kamu selalu dikelilingi orang-orang yang tulus sayang sama kamu."
     },
     {
       name: "Harapan",
       icon: "Sun",
-      desc: "Cahaya kecil yang tidak pernah padam di dalam dadamu, yang akan memandu jalanmu keluar saat semuanya tampak gelap."
+      desc: "biar selalu ada alasan buat bangun dan percaya kalau besok bisa lebih baik."
     }
   ],
+
   finalMessage: {
-    cakePrompt: "Ketuk lilinnya untuk meniup dan membuat permohonan...",
-    subText: "Terima kasih sudah ada di dunia ini. Aku harap tahun ini memperlakukanmu dengan lebih lembut daripada tahun lalu. Selamat Ulang Tahun, Tuti Rahmawati."
+    cakePrompt:
+      "tiup lilinnya dulu ya... siapa tahu doa yang kamu simpan hari ini pelan-pelan jadi kenyataan. 🎂",
+
+    subText:
+      "makasih ya, udah baca semuanya sampai akhir. semoga halaman kecil ini bisa jadi salah satu hal yang bikin kamu senyum hari ini. sekali lagi... selamat ulang tahun, rahma. 🤍"
   }
 };

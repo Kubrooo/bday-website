@@ -85,40 +85,38 @@ export default function Home() {
             {/* Section 4: Letters I Never Sent */}
             <SecretLetters />
 
-            <div className="w-24 h-[1px] bg-brand-gold/10 my-8" />
-
-            {/* Section 5: Songs player */}
-            <MusicSection />
-
-            <div className="w-24 h-[1px] bg-brand-gold/10 my-8" />
-
-            {/* Section 6: 20 Reasons */}
+            {/* Section 5: 20 Reasons */}
             <ReasonsGrid />
 
             <div className="w-24 h-[1px] bg-brand-gold/10 my-8" />
 
-            {/* Section 7: Wish Balloons */}
+            {/* Section 6: Wish Balloons */}
             <WishBalloons />
 
             <div className="w-24 h-[1px] bg-brand-gold/10 my-8" />
 
-            {/* Section 8: Time Capsule */}
+            {/* Section 7: Time Capsule */}
             <TimeCapsule />
 
             <div className="w-24 h-[1px] bg-brand-gold/10 my-8" />
 
-            {/* Section 9: Star Sky */}
+            {/* Section 8: Star Sky */}
             <StarSky />
 
             <div className="w-24 h-[1px] bg-brand-gold/10 my-8" />
 
-            {/* Section 10: Symbolic Gifts */}
+            {/* Section 9: Symbolic Gifts */}
             <SymbolicGifts />
 
             <div className="w-24 h-[1px] bg-brand-gold/10 my-8" />
 
-            {/* Section 11: Cake & Blow candles (Penutup) */}
+            {/* Section 10: Cake & Blow candles (Penutup) */}
             <CakeSection />
+
+            <div className="w-24 h-[1px] bg-brand-gold/10 my-8" />
+
+            {/* Section 11: Songs player (Ending Theme) */}
+            <MusicSection />
           </motion.div>
         )}
       </AnimatePresence>

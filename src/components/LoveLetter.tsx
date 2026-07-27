@@ -14,7 +14,7 @@ export default function LoveLetter() {
     if (isOpen) return;
     setIsOpen(true);
     playSFX('paper');
-    
+
     // Delay showing the full-screen paper until envelope is fully open and paper slides up
     setTimeout(() => {
       setShowLetter(true);
@@ -29,18 +29,18 @@ export default function LoveLetter() {
 
   return (
     <section className="relative min-h-screen w-full flex flex-col items-center justify-center py-20 px-4">
-      {/* Title / Call to Action */}
+      {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-16 max-w-md z-10"
+        className="text-center mb-20 max-w-xl z-10 mx-auto flex flex-col items-center"
       >
         <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Dua</span>
-        <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Sebuah Surat untuk Tuti</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed font-sans">
-          Ada pesan tertulis yang menunggumu. Ketuk amplop di bawah ini untuk membukanya pelan-pelan.
+        <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Sebuah Surat untuk Kamu</h2>
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
+          Ada pesan tertulis yang menunggumu. Tap amplop di bawah ini untuk membukanya pelan-pelan.
         </p>
       </motion.div>
 
@@ -87,7 +87,7 @@ export default function LoveLetter() {
             ) : (
               <Mail className="w-8 h-8 text-brand-gold/80" />
             )}
-            <span className="text-[10px] tracking-[0.15em] text-foreground/50 font-sans uppercase">Buka Surat</span>
+            <span className="text-xs tracking-[0.15em] text-foreground/50 font-sans uppercase">Buka Surat</span>
           </div>
 
           {/* Envelope Letter Preview sliding out */}
@@ -144,8 +144,8 @@ export default function LoveLetter() {
                         transition={{ delay: idx * 0.4 + 0.3, duration: 0.8 }}
                         className={
                           isHeader
-                            ? "font-serif italic text-xl text-brand-gold font-semibold tracking-wide border-b border-brand-gold/10 pb-2"
-                            : "text-sm sm:text-base leading-[2rem] font-medium text-justify opacity-90 tracking-wide"
+                            ? "font-serif italic text-xl sm:text-2xl text-brand-gold font-semibold tracking-wide border-b border-brand-gold/10 pb-2 text-center"
+                            : "text-base sm:text-lg leading-[2.2rem] font-serif italic text-center opacity-95 tracking-wide"
                         }
                       >
                         {p}

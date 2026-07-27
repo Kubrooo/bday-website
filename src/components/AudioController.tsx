@@ -34,7 +34,7 @@ export default function AudioController() {
   // Handle initialization of audio elements
   useEffect(() => {
     // Check if files exist or fallback to empty/silence URLs
-    const piano = new Audio('/audio/piano.mp3');
+    const piano = new Audio('/audio/shape-of-my-heart.mp3');
     piano.loop = true;
     piano.volume = volume;
     pianoAudioRef.current = piano;
@@ -70,6 +70,42 @@ export default function AudioController() {
       stopSynth();
     };
   }, []);
+
+  // Handle BGM pause and resume triggers from external components (e.g., Bruno Mars player)
+  useEffect(() => {
+    const handlePauseBGM = () => {
+      if (pianoAudioRef.current && !pianoAudioRef.current.paused) {
+        pianoAudioRef.current.pause();
+      }
+      if (rainAudioRef.current && !rainAudioRef.current.paused) {
+        rainAudioRef.current.pause();
+      }
+      if (synthNodesRef.current.mainGain && audioCtxRef.current) {
+        synthNodesRef.current.mainGain.gain.setValueAtTime(0, audioCtxRef.current.currentTime);
+      }
+    };
+
+    const handleResumeBGM = () => {
+      if (isPlaying) {
+        if (useSynth) {
+          if (synthNodesRef.current.mainGain && audioCtxRef.current) {
+            synthNodesRef.current.mainGain.gain.setValueAtTime(isMuted ? 0 : volume, audioCtxRef.current.currentTime);
+          }
+        } else {
+          pianoAudioRef.current?.play().catch(() => {});
+          rainAudioRef.current?.play().catch(() => {});
+        }
+      }
+    };
+
+    window.addEventListener('pause-bgm', handlePauseBGM);
+    window.addEventListener('resume-bgm', handleResumeBGM);
+
+    return () => {
+      window.removeEventListener('pause-bgm', handlePauseBGM);
+      window.removeEventListener('resume-bgm', handleResumeBGM);
+    };
+  }, [isPlaying, useSynth, isMuted, volume]);
 
   // Update volumes when volume state changes
   useEffect(() => {
@@ -259,20 +295,16 @@ export default function AudioController() {
     osc2.stop(startTime + 4.1);
   };
 
-  // Standard chords progression (Arpeggiated)
+  // Shape of My Heart arpeggiated chords progression
   const startSynthPiano = (ctx: AudioContext, destination: AudioNode) => {
     if (synthIntervalRef.current) clearInterval(synthIntervalRef.current);
 
-    // Chords defined by frequencies (Hz)
-    // Cmaj9: C3 (130.81), E3 (164.81), G3 (196.00), B3 (246.94), D4 (293.66)
-    // Fmaj9: F3 (174.61), A3 (220.00), C4 (261.63), E4 (329.63), G4 (392.00)
-    // Am9: A2 (110.00), C3 (130.81), E3 (164.81), G3 (196.00), B3 (246.94)
-    // G6: G2 (98.00), D3 (146.83), G3 (196.00), B3 (246.94), E4 (329.63)
+    // Shape of My Heart Progression: F#m, E (C#m/E), D, C#7
     const chords = [
-      [130.81, 164.81, 196.00, 246.94, 293.66], // Cmaj9
-      [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
-      [110.00, 164.81, 196.00, 246.94, 329.63], // Am9
-      [98.00, 146.83, 196.00, 246.94, 329.63],  // G6
+      [92.50, 138.59, 185.00, 220.00, 277.18],  // F#m
+      [82.41, 123.47, 164.81, 207.65, 246.94],  // E (C#m/E)
+      [73.42, 110.00, 146.83, 185.00, 220.00],  // D
+      [69.30, 103.83, 138.59, 174.61, 246.94],  // C#7
     ];
 
     let chordIndex = 0;
@@ -428,61 +460,5 @@ export default function AudioController() {
     }
   };
 
-  return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2">
-      {/* Floating Sound Panel */}
-      <div className="glass-panel rounded-full px-4 py-2 flex items-center gap-3 border-brand-gold/20 shadow-md">
-        {/* Synth Mode Indicator Toggle */}
-        <button
-          onClick={handleToggleSynth}
-          className={`p-1.5 rounded-full transition-all duration-300 ${
-            useSynth 
-              ? 'bg-brand-gold/25 text-brand-gold font-bold scale-105' 
-              : 'text-foreground/60 hover:text-foreground hover:bg-white/5'
-          }`}
-          title={useSynth ? "Menggunakan Sintetis Musik" : "Klik untuk beralih ke Sintetis Musik"}
-          aria-label="Toggle Synth Mode"
-        >
-          <Sparkles className="w-4 h-4" />
-        </button>
-
-        {/* Music Icon Status */}
-        <div className="text-brand-gold/80 flex items-center">
-          <Music className={`w-4 h-4 ${isPlaying && !isMuted ? 'animate-spin' : ''}`} style={{ animationDuration: '6s' }} />
-        </div>
-
-        {/* Play/Pause Button */}
-        <button
-          onClick={togglePlay}
-          className="text-foreground/80 hover:text-foreground text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-white/5 transition-all"
-        >
-          {isPlaying ? 'PAUSE' : 'PLAY'}
-        </button>
-
-        {/* Volume Toggle Mute */}
-        <button
-          onClick={() => setIsMuted(!isMuted)}
-          className="text-foreground/75 hover:text-foreground transition-colors"
-          aria-label={isMuted ? "Unmute music" : "Mute music"}
-        >
-          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-        </button>
-
-        {/* Volume Slider */}
-        <input
-          type="range"
-          min="0"
-          max="1"
-          step="0.05"
-          value={volume}
-          onChange={(e) => {
-            setVolume(parseFloat(e.target.value));
-            setIsMuted(false);
-          }}
-          className="w-16 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-brand-gold outline-none"
-          aria-label="Volume slider"
-        />
-      </div>
-    </div>
-  );
+  return null;
 }

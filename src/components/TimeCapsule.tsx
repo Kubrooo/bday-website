@@ -58,11 +58,11 @@ export default function TimeCapsule() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-16 max-w-xl z-10"
+        className="text-center mb-16 max-w-xl z-10 mx-auto flex flex-col items-center"
       >
-        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Delapan</span>
+        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Tujuh</span>
         <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Kapsul Waktu Masa Depan</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed max-w-md mx-auto">
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
           Sebuah pesan rahasia yang disegel di dalam kapsul waktu digital, khusus untuk dibuka di ulang tahunmu berikutnya.
         </p>
       </motion.div>
@@ -157,7 +157,7 @@ export default function TimeCapsule() {
               <h3 className="font-serif text-xl text-foreground">Kapsul Masih Terkunci</h3>
               
               <p className="text-xs sm:text-sm text-foreground/60 leading-relaxed mt-3 font-sans">
-                "Surat ini ditulis khusus untuk Tuti di masa depan. Kapsul ini tersegel otomatis dan baru bisa dibuka saat hitung mundur berakhir di ulang tahunmu berikutnya."
+                "Surat ini ditulis khusus untuk kamu di masa depan. Kapsul ini tersegel otomatis dan baru bisa dibuka saat hitung mundur berakhir di ulang tahunmu berikutnya."
               </p>
 
               <button

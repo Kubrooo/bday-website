@@ -84,12 +84,12 @@ export default function CakeSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-16 max-w-xl z-10"
+        className="text-center mb-16 max-w-xl z-10 mx-auto flex flex-col items-center"
       >
-        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Sebelas</span>
+        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Sepuluh</span>
         <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Sebuah Tiupan & Permohonan</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed max-w-md mx-auto">
-          Tuti, ketuk lilin pada kue di bawah ini untuk meniupnya dan membuat permohonan kecil di dalam hatimu.
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
+          tap lilin pada kue di bawah ini untuk meniupnya dan membuat permohonan kecil di dalam hatimu.
         </p>
       </motion.div>
 
@@ -201,8 +201,8 @@ export default function CakeSection() {
               "Terima kasih sudah ada di dunia ini."
             </h3>
 
-            <p className="font-serif text-lg sm:text-xl md:text-2xl leading-relaxed text-foreground/80 tracking-wide font-normal max-w-xl">
-              Aku harap tahun ini memperlakukanmu dengan lebih lembut daripada tahun-tahun kemarin.
+            <p className="font-serif text-base sm:text-lg md:text-xl leading-relaxed text-foreground/85 tracking-wide font-normal max-w-xl whitespace-pre-line text-center mx-auto">
+              {birthdayConfig.finalMessage.subText}
             </p>
 
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-brand-gold font-normal mt-10 tracking-wide leading-none">

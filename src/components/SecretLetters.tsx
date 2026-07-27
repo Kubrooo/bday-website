@@ -31,7 +31,7 @@ function Typewriter({ text, onComplete }: TypewriterProps) {
   }, [text]);
 
   return (
-    <span className="typewriter-cursor text-justify block whitespace-pre-wrap leading-relaxed">
+    <span className="typewriter-cursor text-center block whitespace-pre-wrap leading-relaxed font-serif italic text-base sm:text-lg w-full">
       {displayedText}
     </span>
   );
@@ -61,11 +61,11 @@ export default function SecretLetters() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-20 max-w-xl z-10"
+        className="text-center mb-20 max-w-xl z-10 mx-auto flex flex-col items-center"
       >
         <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Empat</span>
         <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Surat-Surat Yang Belum Terkirim</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed max-w-md mx-auto">
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
           Catatan-catatan kecil yang sempat tersimpan di draf ponsel, atau sekadar obrolan di kepala yang nggak pernah berani kukirimkan kepadamu.
         </p>
       </motion.div>
@@ -157,7 +157,7 @@ export default function SecretLetters() {
               </div>
 
               {/* Typewriter message content */}
-              <div className="font-sans text-sm sm:text-base leading-relaxed tracking-wide min-h-[140px] flex items-center">
+              <div className="font-serif italic text-base sm:text-lg leading-relaxed text-center tracking-wide min-h-[140px] flex items-center justify-center mx-auto w-full">
                 <Typewriter text={birthdayConfig.secretLetters[activeLetterIdx].text} />
               </div>
 

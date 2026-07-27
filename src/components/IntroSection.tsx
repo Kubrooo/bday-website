@@ -53,14 +53,18 @@ export default function IntroSection({ onOpened }: IntroSectionProps) {
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 1 }}
-              className="font-serif italic text-foreground/70 text-lg sm:text-xl mb-8 tracking-wide"
+              className="font-serif italic text-foreground/70 text-base sm:text-lg mb-10 tracking-wide space-y-3.5 max-w-lg mx-auto"
             >
-              "Seseorang membuat sesuatu yang spesial untukmu."
-            </motion.p>
+              <p>sebelum lanjut...</p>
+              <p>aku cuma titip satu hal.</p>
+              <p className="text-sm opacity-80 pt-2">
+                semoga halaman kecil ini bisa bikin kamu tersenyum, walaupun cuma sebentar. 🤍
+              </p>
+            </motion.div>
 
             {/* Gift Box Container */}
             <div className="relative w-64 h-64 flex items-center justify-center">
@@ -174,7 +178,7 @@ export default function IntroSection({ onOpened }: IntroSectionProps) {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 1.0, duration: 1.0 }}
-              className="mt-6 text-foreground/60 tracking-wider text-sm sm:text-base max-w-md font-sans"
+              className="mt-6 text-foreground/70 tracking-wider text-sm sm:text-base max-w-md font-serif mx-auto text-center"
             >
               {birthdayConfig.subTitle}
             </motion.p>
@@ -184,7 +188,7 @@ export default function IntroSection({ onOpened }: IntroSectionProps) {
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 1.4, duration: 1.0 }}
-              className="mt-4 text-foreground/50 tracking-wide text-xs sm:text-sm max-w-lg leading-relaxed font-sans px-4"
+              className="mt-4 text-foreground/60 tracking-wide text-sm sm:text-base max-w-lg leading-relaxed font-serif px-4 whitespace-pre-line mx-auto text-center"
             >
               {birthdayConfig.introText}
             </motion.p>

@@ -54,7 +54,7 @@ function FlipCard({ title, desc, index }: CardProps) {
           <h3 className="font-serif text-xl sm:text-2xl text-foreground text-center tracking-wide">{title}</h3>
           
           <span className="text-[9px] tracking-[0.2em] text-foreground/40 font-sans uppercase mt-6 group-hover:text-brand-gold transition-colors">
-            Ketuk Untuk Detail
+            Tap Untuk Detail
           </span>
         </div>
 
@@ -69,7 +69,7 @@ function FlipCard({ title, desc, index }: CardProps) {
           {/* Quote mark decoration */}
           <span className="font-serif italic text-4xl text-brand-gold/30 -mb-4">“</span>
 
-          <p className="text-sm leading-relaxed text-foreground/80 font-medium italic text-center px-2 flex-grow flex items-center justify-center">
+          <p className="text-sm sm:text-base leading-relaxed text-foreground/80 font-serif italic text-center px-2 flex-grow flex items-center justify-center">
             {desc}
           </p>
 
@@ -89,18 +89,18 @@ export default function FlipCards() {
       {/* Background radial accent */}
       <div className="absolute top-[20%] left-1/2 transform -translate-x-1/2 w-[70vw] h-[40vh] bg-brand-peach/5 blur-[120px] pointer-events-none -z-10" />
 
-      {/* Title */}
+      {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-16 max-w-xl"
+        className="text-center mb-16 max-w-xl mx-auto flex flex-col items-center"
       >
         <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Tiga</span>
         <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Kebaikan Kecil di Dalam Dirimu</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed max-w-md mx-auto">
-          Tuti, mungkin ada banyak hal yang nggak sempat terucap di hari-hari biasa. Ini adalah hal-hal kecil yang selalu aku perhatikan dan kagumi darimu.
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
+          mungkin ada banyak hal yang nggak sempat terucap di hari-hari biasa. Ini adalah hal-hal kecil yang selalu aku perhatikan dan kagumi darimu.
         </p>
       </motion.div>
 

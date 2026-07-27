@@ -52,7 +52,7 @@ function ReasonCard({ reason, index }: ReasonCardProps) {
             <span className="font-serif italic text-3xl text-foreground/20">?</span>
           </div>
 
-          <span className="text-[8px] text-center tracking-[0.15em] text-foreground/45 uppercase font-sans">
+          <span className="text-[10px] text-center tracking-[0.15em] text-foreground/45 uppercase font-sans">
             Buka Catatan
           </span>
         </div>
@@ -65,7 +65,7 @@ function ReasonCard({ reason, index }: ReasonCardProps) {
             transform: 'rotateY(180deg)' 
           }}
         >
-          <p className="text-xs sm:text-sm font-medium leading-relaxed text-center text-foreground dark:text-[#2d2424] tracking-wide">
+          <p className="text-sm sm:text-base font-serif italic leading-relaxed text-center text-foreground dark:text-[#2d2424] tracking-wide px-1">
             {reason}
           </p>
         </div>
@@ -86,12 +86,12 @@ export default function ReasonsGrid() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-16 max-w-xl"
+        className="text-center mb-16 max-w-xl mx-auto flex flex-col items-center"
       >
-        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Enam</span>
+        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Lima</span>
         <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">20 Alasan Kamu Begitu Istimewa</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed max-w-md mx-auto">
-          Setiap catatan kecil di bawah ini adalah alasan jujur kenapa dunia terasa lebih menyenangkan dengan adanya kamu, Tuti.
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
+          Setiap catatan kecil di bawah ini adalah alasan jujur kenapa dunia terasa lebih menyenangkan dengan adanya kamu.
         </p>
       </motion.div>
 

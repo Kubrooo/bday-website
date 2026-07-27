@@ -27,28 +27,32 @@ interface ShootingStar {
 export default function AmbientBg() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [targetMousePos, setTargetMousePos] = useState({ x: 0, y: 0 });
+  const targetMousePosRef = useRef({ x: 0, y: 0 });
 
-  // Mouse tracking for parallax
+  // Mouse tracking for parallax using ref to avoid React render churn
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setTargetMousePos({
+      targetMousePosRef.current = {
         x: (e.clientX / window.innerWidth - 0.5) * 40, // max 40px shift
         y: (e.clientY / window.innerHeight - 0.5) * 40,
-      });
+      };
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  // Smooth mouse interpolation
+  // Smooth mouse interpolation loop (runs once, reads from ref)
   useEffect(() => {
     let animFrameId: number;
     const updateMouse = () => {
       setMousePos((prev) => {
-        const dx = targetMousePos.x - prev.x;
-        const dy = targetMousePos.y - prev.y;
+        const dx = targetMousePosRef.current.x - prev.x;
+        const dy = targetMousePosRef.current.y - prev.y;
+        // Avoid state updates if delta is negligible to save CPU cycles when mouse is idle
+        if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) {
+          return prev;
+        }
         return {
           x: prev.x + dx * 0.08,
           y: prev.y + dy * 0.08,
@@ -58,7 +62,7 @@ export default function AmbientBg() {
     };
     updateMouse();
     return () => cancelAnimationFrame(animFrameId);
-  }, [targetMousePos]);
+  }, []);
 
   // Canvas drawing for particles and shooting stars
   useEffect(() => {
@@ -130,8 +134,6 @@ export default function AmbientBg() {
         const posX = p.x + mousePos.x * (p.size * 0.3);
         const posY = p.y + mousePos.y * (p.size * 0.3);
         ctx.arc(posX, posY, p.size, 0, Math.PI * 2);
-        ctx.shadowBlur = p.size * 3;
-        ctx.shadowColor = p.color;
         ctx.fill();
         ctx.restore();
 
@@ -253,20 +255,6 @@ export default function AmbientBg() {
       {/* Canvas for stars and dust */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-80" />
 
-      {/* Custom float animation styles */}
-      <style jsx global>{`
-        @keyframes float-slow {
-          0% {
-            transform: translate(0, 0) scale(1);
-          }
-          50% {
-            transform: translate(5%, 10%) scale(1.05);
-          }
-          100% {
-            transform: translate(-3%, -5%) scale(0.98);
-          }
-        }
-      `}</style>
     </div>
   );
 }

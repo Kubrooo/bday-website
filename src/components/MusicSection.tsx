@@ -9,46 +9,88 @@ export default function MusicSection() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState('0:00');
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const [durationSec, setDurationSec] = useState(220); // fallback 3:40 duration
+  const [isMobile, setIsMobile] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const durationSec = 220; // 3 mins 40 secs
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const formatTime = (secs: number) => {
+    if (isNaN(secs) || !isFinite(secs)) return '0:00';
     const mins = Math.floor(secs / 60);
     const remainder = Math.floor(secs % 60);
     return `${mins}:${remainder < 10 ? '0' : ''}${remainder}`;
   };
 
-  const handlePlayToggle = () => {
-    setIsPlaying(!isPlaying);
-    playSFX('click');
-  };
-
-  // Simulate progress bar movement when playing
+  // Initialize and load the real MP3 file
   useEffect(() => {
-    if (isPlaying) {
-      timerRef.current = setInterval(() => {
-        setProgress((prev) => {
-          if (prev >= 100) {
-            setIsPlaying(false);
-            return 0;
-          }
-          return prev + 0.5; // slow progress increment
-        });
-      }, 500);
-    } else {
-      if (timerRef.current) clearInterval(timerRef.current);
-    }
+    const audio = new Audio('/audio/just-the-way-you-are.mp3');
+    audio.volume = 0.5; // set reasonable volume
+    audioRef.current = audio;
+
+    const handleLoadedMetadata = () => {
+      if (audio.duration) {
+        setDurationSec(audio.duration);
+      }
+    };
+
+    const handleTimeUpdate = () => {
+      if (audio.duration) {
+        setProgress((audio.currentTime / audio.duration) * 100);
+      }
+      setCurrentTime(formatTime(audio.currentTime));
+    };
+
+    const handleEnded = () => {
+      setIsPlaying(false);
+      setProgress(0);
+      setCurrentTime('0:00');
+      // Resume background BGM
+      window.dispatchEvent(new CustomEvent('resume-bgm'));
+    };
+
+    audio.addEventListener('loadedmetadata', handleLoadedMetadata);
+    audio.addEventListener('timeupdate', handleTimeUpdate);
+    audio.addEventListener('ended', handleEnded);
 
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      audio.pause();
+      audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      audio.removeEventListener('timeupdate', handleTimeUpdate);
+      audio.removeEventListener('ended', handleEnded);
+      // Ensure BGM resumes on unmount if we were playing
+      window.dispatchEvent(new CustomEvent('resume-bgm'));
     };
-  }, [isPlaying]);
+  }, []);
 
-  // Update time based on progress
-  useEffect(() => {
-    const elapsedSeconds = (progress / 100) * durationSec;
-    setCurrentTime(formatTime(elapsedSeconds));
-  }, [progress]);
+  const handlePlayToggle = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    playSFX('click');
+
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+      // Resume background BGM
+      window.dispatchEvent(new CustomEvent('resume-bgm'));
+    } else {
+      // Pause background BGM first
+      window.dispatchEvent(new CustomEvent('pause-bgm'));
+      audio.play().then(() => {
+        setIsPlaying(true);
+      }).catch((err) => {
+        console.error('Audio play failed', err);
+        // Fallback: resume bgm if play fails
+        window.dispatchEvent(new CustomEvent('resume-bgm'));
+      });
+    }
+  };
 
   return (
     <section className="relative min-h-screen w-full py-24 px-4 flex flex-col items-center justify-center">
@@ -61,11 +103,11 @@ export default function MusicSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-16 max-w-xl z-10"
+        className="text-center mb-16 max-w-xl z-10 mx-auto flex flex-col items-center"
       >
-        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Lima</span>
+        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Sebelas</span>
         <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Melodi Yang Mengingatkanku Padamu</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed max-w-md mx-auto">
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
           Lagu ini selalu punya cara tersendiri untuk membawaku kembali mengingat kehadiranmu.
         </p>
       </motion.div>
@@ -77,7 +119,7 @@ export default function MusicSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="glass-panel border-brand-gold/15 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-8 shadow-2xl relative overflow-hidden"
+          className="glass-panel border-brand-gold/15 rounded-3xl p-6 pt-14 sm:p-8 flex flex-col md:flex-row items-center gap-6 sm:gap-8 shadow-2xl relative"
         >
           {/* Vinyl and Jacket Combined Layout */}
           <div className="relative w-48 h-48 flex-shrink-0 flex items-center justify-center">
@@ -86,16 +128,20 @@ export default function MusicSection() {
               className="absolute w-40 h-40 bg-[#121111] rounded-full shadow-2xl flex items-center justify-center border border-white/5 z-0"
               animate={isPlaying ? {
                 rotate: 360,
-                x: 60, // slide out
+                x: isMobile ? 0 : 50,
+                y: isMobile ? -35 : 0,
               } : {
                 rotate: 0,
-                x: 0, // tucked in
+                x: 0,
+                y: 0,
               }}
               transition={isPlaying ? {
                 rotate: { duration: 8, repeat: Infinity, ease: "linear" },
-                x: { duration: 0.8, ease: "easeOut" }
+                x: { duration: 0.8, ease: "easeOut" },
+                y: { duration: 0.8, ease: "easeOut" }
               } : {
-                x: { duration: 0.6, ease: "easeIn" }
+                x: { duration: 0.6, ease: "easeIn" },
+                y: { duration: 0.6, ease: "easeIn" }
               }}
             >
               {/* Vinyl grooves */}
@@ -190,17 +236,6 @@ export default function MusicSection() {
             </div>
           </div>
         </motion.div>
-
-        {/* Copyright disclaimer */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 0.4 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="text-[9px] tracking-wide text-center text-foreground/50 mt-6 leading-relaxed max-w-md mx-auto"
-        >
-          *Catatan: Karena hak cipta, lagu ini tidak dapat diputar penuh langsung di sini. Ketuk tombol Spotify atau YouTube untuk mendengarkannya.
-        </motion.p>
       </div>
     </section>
   );

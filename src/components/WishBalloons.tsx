@@ -60,14 +60,13 @@ function Balloon({ wish, index }: BalloonProps) {
               rotate: [-2, 2, -2],
             }}
             transition={{
-              duration: 4 + (index % 3),
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: index * 0.3,
+              y: { duration: 4 + (index % 3), repeat: Infinity, ease: "easeInOut", delay: index * 0.3 },
+              rotate: { duration: 4 + (index % 3), repeat: Infinity, ease: "easeInOut", delay: index * 0.3 },
+              scale: { duration: 0.15 },
+              opacity: { duration: 0.15 }
             }}
             whileHover={{ scale: 1.08 }}
             exit={{ scale: 1.4, opacity: 0 }}
-            transition={{ duration: 0.15 }}
           >
             {/* Balloon Body */}
             <div className={`w-16 h-20 bg-gradient-to-b ${colorClass} rounded-full rounded-b-[45px] shadow-lg relative flex items-center justify-center border border-white/20`}>
@@ -98,7 +97,7 @@ function Balloon({ wish, index }: BalloonProps) {
             {/* Star Icon ornament */}
             <span className="absolute -top-2 -right-2 text-brand-gold text-sm">✨</span>
             
-            <p className="text-xs sm:text-sm font-medium leading-relaxed text-foreground/90 font-serif italic text-center">
+            <p className="text-sm sm:text-base leading-relaxed text-foreground/95 font-serif italic text-center px-1">
               "{wish}"
             </p>
           </motion.div>
@@ -145,12 +144,12 @@ export default function WishBalloons() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-16 max-w-xl"
+        className="text-center mb-16 max-w-xl mx-auto flex flex-col items-center"
       >
-        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Tujuh</span>
+        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Enam</span>
         <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Harapan Baik Untuk Tahun Ini</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed max-w-md mx-auto">
-          Tuti, ketuk balon-balon udara di bawah ini untuk memecahkannya dan melihat doa tulus yang kurangkai untuk harimu.
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
+          tap balon-balon udara di bawah ini untuk memecahkannya dan melihat doa tulus yang kurangkai untuk harimu.
         </p>
       </motion.div>
 

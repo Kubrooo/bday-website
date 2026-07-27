@@ -14,6 +14,11 @@ export default function StarSky() {
     playSFX('click');
   };
 
+  const handleClose = () => {
+    setActiveStarIdx(null);
+    playSFX('click');
+  };
+
   // Generate deterministic coordinates for 30 stars to keep server/client SSR in sync and prevent layout shift
   const starsPositions = [
     { x: 12, y: 22 }, { x: 28, y: 15 }, { x: 42, y: 28 }, { x: 55, y: 18 }, { x: 72, y: 25 }, { x: 88, y: 16 },
@@ -36,12 +41,12 @@ export default function StarSky() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 1 }}
-        className="text-center mb-16 max-w-xl z-10"
+        className="text-center mb-16 max-w-xl z-10 mx-auto flex flex-col items-center"
       >
-        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Sembilan</span>
+        <span className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Bagian Delapan</span>
         <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-2">Bintang-Bintang Tersembunyi</h2>
-        <p className="text-foreground/50 text-xs sm:text-sm mt-3 leading-relaxed max-w-md mx-auto">
-          Tuti, langit malam ini menyimpan pesan rahasia. Ketuk bintang-bintang yang berkelap-kelip di angkasa untuk menemukan kalimat kecil di dalamnya.
+        <p className="text-foreground/65 text-sm sm:text-base mt-3 leading-relaxed max-w-md mx-auto text-center font-serif">
+          tap bintang-bintang yang berkelap-kelip di angkasa untuk menemukan kalimat kecil di dalamnya.
         </p>
       </motion.div>
 
